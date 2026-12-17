@@ -43,13 +43,18 @@ RES_CODES = {"480": (4, 848, 480), "720": (7, 1280, 720), "1080": (12, 1920, 108
 FOV_CODES = {"wide": 0, "narrow": 2, "superview": 3, "linear": 4}
 
 # Image looks: (filters before scaling, filters after scaling). Pre-filters run on
-# the camera's full-range signal so brightening can't clip; ~6 ms/frame at 1080p.
+# the camera's full-range signal so brightening can't clip; ~10 ms/frame at 1080p.
+# The camera's ~6 Mbps H.264 leaves an 8x8 block grid in dark areas; lifting the
+# shadows makes it visible, so deblock first, then clean chroma blotches (strong
+# coloured LEDs) with heavier chroma denoise, and sharpen only gently.
 LOOKS = {
     "natural": ("", ""),
-    "enhanced": ("hqdn3d=2:1.5:4:3,eq=gamma=1.18:saturation=1.08:contrast=1.04,"
-                 "unsharp=5:5:0.5:5:5:0", ""),
-    "bright": ("hqdn3d=4:3:6:4.5,eq=gamma=1.3:saturation=1.1:contrast=1.06,"
-               "unsharp=5:5:0.7:5:5:0", ""),
+    "enhanced": ("deblock=filter=strong:block=8:alpha=0.12:beta=0.07:gamma=0.06:delta=0.05,"
+                 "hqdn3d=3:6:5:7,eq=gamma=1.12:saturation=0.95:contrast=1.02,"
+                 "unsharp=3:3:0.25:5:5:0", ""),
+    "bright": ("deblock=filter=strong:block=8:alpha=0.16:beta=0.09:gamma=0.08:delta=0.07,"
+               "hqdn3d=5:8:7:9,eq=gamma=1.25:saturation=0.95:contrast=1.03,"
+               "unsharp=3:3:0.3:5:5:0", ""),
 }
 
 

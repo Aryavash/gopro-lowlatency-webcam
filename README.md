@@ -8,7 +8,7 @@ It talks to the camera directly over USB, decodes the stream with zero buffering
 |---|---|---|
 | Delay | ~0.5–1 s | ~0.2–0.35 s (camera encoder is the floor) |
 | Colours | — | Full-range → limited-range done correctly (no crushed blacks) |
-| Low light | — | Optional denoise + shadow lift + sharpen (~6 ms/frame) |
+| Low light | — | Deblocking + denoise + shadow lift (~10 ms/frame) |
 | Camera off / unplugged | App shows an error | "Waiting for GoPro" screen, live picture returns automatically |
 | Stream freezes | Restart by hand | Detected and restarted in ~3 s |
 | Starting it | Open app, pick camera | Starts at login, sits in the tray |
@@ -58,8 +58,12 @@ Edit the shortcut's target (Startup folder: `Win+R` → `shell:startup`) and add
 | `--look` | `natural`, `enhanced`, `bright` | `enhanced` |
 
 - `natural` — the camera's picture, colour-range corrected only
-- `enhanced` — light denoise, shadow lift, mild sharpening
+- `enhanced` — removes the compression block grid, cleans colour blotches, gentle shadow lift
 - `bright` — stronger version for very dark rooms
+
+**Blocky squares in dark areas?** That's the camera's own ~6 Mbps compression (it can't be raised over
+USB). `enhanced`/`bright` deblock it; dark rooms and strongly coloured LED lighting make it worse, more
+white light on your face makes it better.
 
 To see logs live in a console instead of the tray, quit the tray copy and run `run-console.bat`.
 
